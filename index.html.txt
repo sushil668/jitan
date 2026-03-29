@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>先父先母之灵位</title>
+
+<style>
+body {
+    margin: 0;
+    background: radial-gradient(circle, #111 0%, #050505 100%);
+    color: #e8e0c8;
+    font-family: "KaiTi", serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    padding: 30px;
+}
+
+h1 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+/* 烛光闪动 */
+.candle {
+    font-size: 30px;
+    animation: flicker 2s infinite alternate;
+}
+
+@keyframes flicker {
+    0% {opacity: 0.8;}
+    100% {opacity: 1;}
+}
+
+/* 香 */
+.incense {
+    font-size: 22px;
+    margin: 15px;
+}
+
+/* 烟 */
+.smoke {
+    position: relative;
+    height: 80px;
+}
+
+.smoke span {
+    position: absolute;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    background: rgba(200,200,200,0.2);
+    border-radius: 50%;
+    animation: rise 4s infinite;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateX(0) translateY(0) scale(0.5);
+        opacity: 0.4;
+    }
+    100% {
+        transform: translateX(-20px) translateY(-80px) scale(1.5);
+        opacity: 0;
+    }
+}
+
+.buttons button {
+    margin: 8px;
+    padding: 10px 18px;
+    background: #1a1a1a;
+    color: #e8e0c8;
+    border: 1px solid #555;
+    cursor: pointer;
+}
+
+.buttons button:hover {
+    background: #333;
+}
+
+.message {
+    margin-top: 20px;
+    color: #c9b37a;
+}
+
+.text {
+    max-width: 600px;
+    margin: 40px auto;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.memory {
+    margin-top: 40px;
+    color: #bbb;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>先父苏景林 · 先母翟秀芬 之灵位</h1>
+<div class="subtitle">灯火微明，清香徐来</div>
+
+<div>
+    <div class="candle">🕯️ 🕯️</div>
+</div>
+
+<div class="incense" id="incense">（尚未上香）</div>
+
+<div class="smoke" id="smoke"></div>
+
+<div class="buttons">
+    <button onclick="light()">点灯</button>
+    <button onclick="burn()">上香</button>
+    <button onclick="offer()">献供</button>
+    <button onclick="bow()">叩拜</button>
+</div>
+
+<div class="message" id="msg"></div>
+
+<div class="text">
+
+<p>先父苏景林、先母翟秀芬在上：</p>
+
+<p>儿孙于此，遥遥叩首。</p>
+
+<p>身在他乡，路远难归，未能亲至坟前祭拜，心中常怀愧疚。</p>
+
+<p>然思念不曾稍减，反随岁月愈加深重。</p>
+
+<p>尤记某年生辰，家中母鸡四处下蛋，得七枚，尽数为我煮食。</p>
+
+<p>那一餐，至今难忘。</p>
+
+<p>当年不觉其重，今日方知，皆是深恩。</p>
+
+<p>如今子孙渐长，常想若二老尚在，见孙辈嬉笑，当是何等欢喜。</p>
+
+<p>惟愿二老安息，无忧无苦，护佑子孙，平安顺遂。</p>
+
+<p>清香一炷，不尽之情。</p>
+
+<p>儿孙谨上。</p>
+
+</div>
+
+<div class="memory">
+那年生辰，母鸡得七蛋，尽煮与我。<br>
+今日思之，方知人间至味，不过如此。
+</div>
+
+</div>
+
+<script>
+function light() {
+    document.getElementById("msg").innerText = "灯火长明，照我归心";
+}
+
+function burn() {
+    document.getElementById("incense").innerText = "香已燃起";
+    document.getElementById("msg").innerText = "清香已敬，愿达双亲";
+
+    let smoke = document.getElementById("smoke");
+    smoke.innerHTML = "";
+
+    for (let i = 0; i < 8; i++) {
+        let s = document.createElement("span");
+        s.style.left = (50 + Math.random()*10 - 5) + "%";
+        s.style.animationDelay = (Math.random()*3) + "s";
+        smoke.appendChild(s);
+    }
+}
+
+function offer() {
+    document.getElementById("msg").innerText = "薄礼一份，聊表思念";
+}
+
+function bow() {
+    document.getElementById("msg").innerText = "一叩首，再叩首，三叩首";
+}
+</script>
+
+</body>
+</html>
